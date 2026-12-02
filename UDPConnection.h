@@ -22,7 +22,8 @@ private:
 
 class UDPConnection : public Connection {
 public:
-	UDPConnection(struct event_base* base, string hostname, int port, options_t options, bool sampling);
+	UDPConnection(struct event_base* base, string hostname, int port, options_t options, bool sampling,
+	              int src_port = 0);
 	void drive_write_machine(double now = 0.0);
 	void retransmit(double now);
 	void issue_something(double now);

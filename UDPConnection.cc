@@ -2,6 +2,8 @@
 #include <event2/event.h>
 #include <sys/uio.h>
 #include <unistd.h>
+#include <errno.h>
+#include <string.h>
 
 #include <string>
 
@@ -427,11 +429,23 @@ void UDPConnection::drive_write_machine(double now)
   }
 }
 
-UDPConnection::UDPConnection(struct event_base* base, string hostname, int port, options_t options, bool sampling) :
+UDPConnection::UDPConnection(struct event_base* base, string hostname, int port, options_t options, bool sampling,
+                             int src_port) :
   Connection(sampling), options(options)
 {
   fd = socket(AF_INET, SOCK_DGRAM, 0);
   assert(fd != -1);
+
+  // A fixed source port (--src-port, master only): the replies to this connection can then be steered to a
+  // receive queue of their own with a flow rule. 0: an ephemeral port, as before.
+  if (src_port) {
+    struct sockaddr_in local = {0};
+    local.sin_family = AF_INET;
+    local.sin_addr.s_addr = htonl(INADDR_ANY);
+    local.sin_port = htons(src_port);
+    if (::bind(fd, (sockaddr *) &local, sizeof(local)))
+      DIE("cannot bind the UDP connection to source port %d: %s", src_port, strerror(errno));
+  }
 
   struct sockaddr_in addr = {0};
   addr.sin_family = AF_INET;

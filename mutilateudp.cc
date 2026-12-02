@@ -1,4 +1,5 @@
 #include <assert.h>
+#include <stdlib.h>
 #include <event2/event.h>
 #include <pthread.h>
 #include <zmq.hpp>
@@ -51,8 +52,13 @@ static void open_connections(struct event_base *base, vector<UDPConnection *> *c
 		server = server.substr(0, pos);
 	}
 
+	// --src-port: the master's measurement connections bind to these source ports, one per connection
+	if (args.src_port_given && (args.agentmode_given || (int) args.src_port_given != connections_count))
+		DIE("--src-port: the master only, one port per measurement connection (%d)", connections_count);
+
 	for (int i = 0; i < connections_count; i++) {
-		UDPConnection *conn = new UDPConnection(base, server, port, options, sampling);
+		int src_port = args.src_port_given ? atoi(args.src_port_arg[i]) : 0;
+		UDPConnection *conn = new UDPConnection(base, server, port, options, sampling, src_port);
 		connections->push_back(conn);
 	}
 }
@@ -234,7 +240,6 @@ static void assert_cmdline(void)
 	assert(!args.scan_search_given);
 	assert(!args.search_given);
 	assert(!args.skip_given);
-	assert(!args.src_port_given);
 	assert(!args.stop_latency_given);
 	assert(!args.username_given);
 	assert(!args.wait_given);
