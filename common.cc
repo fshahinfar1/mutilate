@@ -602,18 +602,18 @@ char random_char[2 * 1024 * 1024];  // Buffer used to generate random values.
 
 void init_random_stuff() {
   static char lorem[] =
-    R"(Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas
-turpis dui, suscipit non vehicula non, malesuada id sem. Phasellus
-suscipit nisl ut dui consectetur ultrices tincidunt eros
-aliquet. Donec feugiat lectus sed nibh ultrices ultrices. Vestibulum
-ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia
-Curae; Mauris suscipit eros sed justo lobortis at ultrices lacus
-molestie. Duis in diam mi. Cum sociis natoque penatibus et magnis dis
-parturient montes, nascetur ridiculus mus. Ut cursus viverra
-sagittis. Vivamus non facilisis tortor. Integer lectus arcu, sagittis
-et eleifend rutrum, condimentum eget sem. Vestibulum tempus tellus non
-risus semper semper. Morbi molestie rhoncus mi, in egestas dui
-facilisis et.)";
+    "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Maecenas "
+    "turpis dui, suscipit non vehicula non, malesuada id sem. Phasellus "
+    "suscipit nisl ut dui consectetur ultrices tincidunt eros "
+    "aliquet. Donec feugiat lectus sed nibh ultrices ultrices. Vestibulum "
+    "ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia "
+    "Curae; Mauris suscipit eros sed justo lobortis at ultrices lacus "
+    "molestie. Duis in diam mi. Cum sociis natoque penatibus et magnis dis "
+    "parturient montes, nascetur ridiculus mus. Ut cursus viverra "
+    "sagittis. Vivamus non facilisis tortor. Integer lectus arcu, sagittis "
+    "et eleifend rutrum, condimentum eget sem. Vestibulum tempus tellus non "
+    "risus semper semper. Morbi molestie rhoncus mi, in egestas dui "
+    "facilisis et ";
 
   size_t cursor = 0;
 
